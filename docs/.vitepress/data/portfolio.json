@@ -212,9 +212,30 @@
         {
           "src": "/static/img/projects/image5.png",
           "caption": "Rule Studio"
+        },
+        {
+          "src": "/static/img/projects/rule-studio/01-dependency-rule.png",
+          "caption": "컬럼 의존성 편집 — MT-SUM(합산) 규칙으로 '분양 + 미분양 = 분양대상' 관계를 정의"
+        },
+        {
+          "src": "/static/img/projects/rule-studio/02-rule-edit.png",
+          "caption": "검사 규칙(QR-0050 시도명) 편집 — 적용 지표(형식 유효성·참조 무결성·분포 균형도)와 참조데이터 R2 연결"
+        },
+        {
+          "src": "/static/img/projects/rule-studio/03-refdata-preview.png",
+          "caption": "참조데이터 미리보기 — 법정동코드 마스터(R2)의 코드·명칭을 규칙 편집 중에 바로 확인"
+        },
+        {
+          "src": "/static/img/projects/rule-studio/04-regex-test.png",
+          "caption": "정규식 라이브러리 — 새 패턴을 샘플 값으로 즉시 테스트하고 저장"
         }
       ],
-      "videos": []
+      "videos": [
+        {
+          "url": "/static/video/rule-studio.mp4",
+          "caption": "데모 — 데이터세트별 규칙 조회 → 의존성·검사 규칙 편집 → 참조데이터·정규식 확인 → 품질 평가 엔진 반영"
+        }
+      ]
     },
     {
       "name": "공공데이터 품질 평가 엔진",
@@ -229,8 +250,38 @@
         "data pipeline"
       ],
       "links": [],
-      "images": [],
-      "videos": []
+      "images": [
+        {
+          "src": "/static/img/projects/quality-engine/01-upload.png",
+          "caption": "공공데이터 파일을 드래그 앤 드롭으로 올리는 첫 화면 (CSV·XLSX·XLS·Parquet)"
+        },
+        {
+          "src": "/static/img/projects/quality-engine/02-rule-mapping.png",
+          "caption": "컬럼마다 품질 규칙(rule_id)과 적용 지표를 자동 매핑 — 직접 수정 가능"
+        },
+        {
+          "src": "/static/img/projects/quality-engine/03-auto-rules.png",
+          "caption": "데이터셋 자동 인식으로 의존성 규칙(MT-CODE)과 참조데이터(R2·R251) 검사를 자동 적용"
+        },
+        {
+          "src": "/static/img/projects/quality-engine/04-grade-gate.png",
+          "caption": "Q-Tier 등급 판정 — 차원별 필요 점수 대비 결과와 측정성숙도(DM) 위치"
+        },
+        {
+          "src": "/static/img/projects/quality-engine/05-seven-dimensions.png",
+          "caption": "7대 품질 차원(완전성·일관성·정확성·적시성·유효성·유일성·기계판독성) 점수와 컬럼별 점수"
+        },
+        {
+          "src": "/static/img/projects/quality-engine/06-indicator-detail.png",
+          "caption": "지표 상세 — 참조 무결성·표준 명칭 정합성 감점을 컬럼별 근거와 함께 표시"
+        }
+      ],
+      "videos": [
+        {
+          "url": "/static/video/quality-engine.mp4",
+          "caption": "데모 — 공공데이터 파일 업로드 → 규칙 자동 매핑 → 품질 진단 → 등급·7개 차원·지표 상세"
+        }
+      ]
     },
     {
       "name": "Linklear",
