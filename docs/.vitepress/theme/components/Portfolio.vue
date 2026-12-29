@@ -150,103 +150,110 @@ function getProjectSnippets(project) {
       </div>
     </section>
 
-    <!-- ── Skills ── -->
-    <section v-if="(data.skills && data.skills.length) || isAdmin" class="pf-section">
-      <h2 class="pf-h2">Skills</h2>
-      <div class="pf-skills">
-        <div v-for="(s, si) in data.skills" :key="si" class="pf-skillgroup">
-          <h3 class="pf-skillcat">
-            <EditableText :obj="s" field="category" inline placeholder="분류" />
-            <button v-if="isAdmin" class="pf-del pf-del-x no-print" type="button" title="분류 삭제" @click="removeFrom(data.skills, si)">×</button>
-          </h3>
-          <div class="pf-tags">
-            <span v-for="(it, ii) in s.items" :key="ii" class="pf-tag">
-              <EditableText :obj="s.items" :field="ii" inline placeholder="항목" />
-              <button v-if="isAdmin" class="pf-del pf-del-x no-print" type="button" title="삭제" @click="removeFrom(s.items, ii)">×</button>
-            </span>
-            <button v-if="isAdmin" class="pf-add pf-add-tag no-print" type="button" @click="addTo(s.items, '새 항목')">＋</button>
+    <!-- ── Skills · Education · Certifications · Experience · Awards (간결한 목록) ── -->
+    <div class="pf-briefs">
+      <!-- Skills -->
+      <section v-if="(data.skills && data.skills.length) || isAdmin" class="pf-brief">
+        <h2 class="pf-brief-h">Skills</h2>
+        <div class="pf-brief-body">
+          <div class="pf-brief-list">
+            <div v-for="(s, si) in data.skills" :key="si" class="pf-skillrow">
+              <h3 class="pf-skillcat">
+                <EditableText :obj="s" field="category" inline placeholder="분류" />
+                <button v-if="isAdmin" class="pf-del pf-del-x no-print" type="button" title="분류 삭제" @click="removeFrom(data.skills, si)">×</button>
+              </h3>
+              <div class="pf-skillitems">
+                <span v-for="(it, ii) in s.items" :key="ii" class="pf-skillitem">
+                  <EditableText :obj="s.items" :field="ii" inline placeholder="항목" />
+                  <button v-if="isAdmin" class="pf-del pf-del-x no-print" type="button" title="삭제" @click="removeFrom(s.items, ii)">×</button>
+                </span>
+                <button v-if="isAdmin" class="pf-add pf-add-tag no-print" type="button" @click="addTo(s.items, '새 항목')">＋</button>
+              </div>
+            </div>
           </div>
+          <button v-if="isAdmin" class="pf-add no-print" type="button" @click="addTo(data.skills, T.skillGroup)">＋ 분류 추가</button>
         </div>
-      </div>
-      <button v-if="isAdmin" class="pf-add no-print" type="button" @click="addTo(data.skills, T.skillGroup)">＋ 분류 추가</button>
-    </section>
+      </section>
 
-    <!-- ── Education · Certifications (한 줄 · 2단) ── -->
-    <div class="pf-cols2">
       <!-- Education -->
-      <section v-if="(data.education && data.education.length) || isAdmin" class="pf-section pf-card">
-        <h2 class="pf-h2">Education</h2>
-        <div class="pf-timeline">
-          <div v-for="(ed, i) in data.education" :key="i" class="pf-tl-item">
-            <div class="pf-tl-head">
-              <strong><EditableText :obj="ed" field="org" inline placeholder="학교" /></strong>
-              <span class="pf-period"><EditableText :obj="ed" field="period" inline placeholder="기간" /></span>
-              <button v-if="isAdmin" class="pf-del no-print" type="button" @click="removeFrom(data.education, i)">삭제</button>
-            </div>
-            <div v-if="ed.degree || isAdmin" class="pf-desc">
-              <EditableText :obj="ed" field="degree" inline placeholder="학위 / 전공" />
+      <section v-if="(data.education && data.education.length) || isAdmin" class="pf-brief">
+        <h2 class="pf-brief-h">Education</h2>
+        <div class="pf-brief-body">
+          <div class="pf-brief-list">
+            <div v-for="(ed, i) in data.education" :key="i" class="pf-brief-item">
+              <div class="pf-brief-head">
+                <strong><EditableText :obj="ed" field="org" inline placeholder="학교" /></strong>
+                <span class="pf-period"><EditableText :obj="ed" field="period" inline placeholder="기간" /></span>
+                <button v-if="isAdmin" class="pf-del no-print" type="button" @click="removeFrom(data.education, i)">삭제</button>
+              </div>
+              <div v-if="ed.degree || isAdmin" class="pf-brief-note">
+                <EditableText :obj="ed" field="degree" inline placeholder="학위 / 전공" />
+              </div>
             </div>
           </div>
+          <button v-if="isAdmin" class="pf-add no-print" type="button" @click="addTo(data.education, T.education)">＋ 학력 추가</button>
         </div>
-        <button v-if="isAdmin" class="pf-add no-print" type="button" @click="addTo(data.education, T.education)">＋ 학력 추가</button>
       </section>
 
       <!-- Certifications -->
-      <section v-if="(data.certifications && data.certifications.length) || isAdmin" class="pf-section pf-card">
-        <h2 class="pf-h2">Certifications</h2>
-        <div class="pf-timeline">
-          <div v-for="(c, i) in data.certifications" :key="i" class="pf-tl-item">
-            <div class="pf-tl-head">
-              <strong><EditableText :obj="c" field="name" inline placeholder="자격명" /></strong>
-              <template v-if="c.org || isAdmin"> · <EditableText :obj="c" field="org" inline placeholder="기관" /></template>
-              <span class="pf-period"><EditableText :obj="c" field="date" inline placeholder="취득일" /></span>
-              <button v-if="isAdmin" class="pf-del no-print" type="button" @click="removeFrom(data.certifications, i)">삭제</button>
+      <section v-if="(data.certifications && data.certifications.length) || isAdmin" class="pf-brief">
+        <h2 class="pf-brief-h">Certifications</h2>
+        <div class="pf-brief-body">
+          <div class="pf-brief-list">
+            <div v-for="(c, i) in data.certifications" :key="i" class="pf-brief-item">
+              <div class="pf-brief-head">
+                <strong><EditableText :obj="c" field="name" inline placeholder="자격명" /></strong>
+                <template v-if="c.org || isAdmin"> · <EditableText :obj="c" field="org" inline placeholder="기관" /></template>
+                <span class="pf-period"><EditableText :obj="c" field="date" inline placeholder="취득일" /></span>
+                <button v-if="isAdmin" class="pf-del no-print" type="button" @click="removeFrom(data.certifications, i)">삭제</button>
+              </div>
+              <div v-if="c.id || isAdmin" class="pf-brief-note">자격번호: <EditableText :obj="c" field="id" inline placeholder="번호" /></div>
             </div>
-            <div v-if="c.id || isAdmin" class="pf-desc">자격번호: <EditableText :obj="c" field="id" inline placeholder="번호" /></div>
           </div>
+          <button v-if="isAdmin" class="pf-add no-print" type="button" @click="addTo(data.certifications, T.cert)">＋ 자격증 추가</button>
         </div>
-        <button v-if="isAdmin" class="pf-add no-print" type="button" @click="addTo(data.certifications, T.cert)">＋ 자격증 추가</button>
       </section>
-    </div>
 
-    <!-- ── Experience · Awards (한 줄 · 2단) ── -->
-    <div class="pf-cols2">
       <!-- Experience -->
-      <section v-if="(data.experience && data.experience.length) || isAdmin" class="pf-section pf-card">
-        <h2 class="pf-h2">Experience</h2>
-        <div class="pf-timeline">
-          <div v-for="(e, i) in data.experience" :key="i" class="pf-tl-item">
-            <div class="pf-tl-head">
-              <strong><EditableText :obj="e" field="role" inline placeholder="역할" /></strong> ·
-              <EditableText :obj="e" field="org" inline placeholder="소속" />
-              <span class="pf-period"><EditableText :obj="e" field="period" inline placeholder="기간" /></span>
-              <button v-if="isAdmin" class="pf-del no-print" type="button" @click="removeFrom(data.experience, i)">삭제</button>
-            </div>
-            <div v-if="e.description || isAdmin" class="pf-desc">
-              <EditableText :obj="e" field="description" rich placeholder="설명" />
+      <section v-if="(data.experience && data.experience.length) || isAdmin" class="pf-brief">
+        <h2 class="pf-brief-h">Experience</h2>
+        <div class="pf-brief-body">
+          <div class="pf-brief-list">
+            <div v-for="(e, i) in data.experience" :key="i" class="pf-brief-item">
+              <div class="pf-brief-head">
+                <strong><EditableText :obj="e" field="role" inline placeholder="역할" /></strong> ·
+                <EditableText :obj="e" field="org" inline placeholder="소속" />
+                <span class="pf-period"><EditableText :obj="e" field="period" inline placeholder="기간" /></span>
+                <button v-if="isAdmin" class="pf-del no-print" type="button" @click="removeFrom(data.experience, i)">삭제</button>
+              </div>
+              <div v-if="e.description || isAdmin" class="pf-brief-note">
+                <EditableText :obj="e" field="description" rich placeholder="설명" />
+              </div>
             </div>
           </div>
+          <button v-if="isAdmin" class="pf-add no-print" type="button" @click="addTo(data.experience, T.experience)">＋ 경력 추가</button>
         </div>
-        <button v-if="isAdmin" class="pf-add no-print" type="button" @click="addTo(data.experience, T.experience)">＋ 경력 추가</button>
       </section>
 
       <!-- Awards -->
-      <section v-if="(data.awards && data.awards.length) || isAdmin" class="pf-section pf-card">
-        <h2 class="pf-h2">Awards</h2>
-        <div class="pf-timeline">
-          <div v-for="(a, i) in data.awards" :key="i" class="pf-tl-item">
-            <div class="pf-tl-head">
-              <strong><EditableText :obj="a" field="title" inline placeholder="수상명" /></strong>
-              <template v-if="a.org || isAdmin"> · <EditableText :obj="a" field="org" inline placeholder="기관" /></template>
-              <span class="pf-period"><EditableText :obj="a" field="date" inline placeholder="연도" /></span>
-              <button v-if="isAdmin" class="pf-del no-print" type="button" @click="removeFrom(data.awards, i)">삭제</button>
-            </div>
-            <div v-if="a.description || isAdmin" class="pf-desc">
-              <EditableText :obj="a" field="description" rich placeholder="설명" />
+      <section v-if="(data.awards && data.awards.length) || isAdmin" class="pf-brief">
+        <h2 class="pf-brief-h">Awards</h2>
+        <div class="pf-brief-body">
+          <div class="pf-brief-list">
+            <div v-for="(a, i) in data.awards" :key="i" class="pf-brief-item">
+              <div class="pf-brief-head">
+                <strong><EditableText :obj="a" field="title" inline placeholder="수상명" /></strong>
+                <template v-if="a.org || isAdmin"> · <EditableText :obj="a" field="org" inline placeholder="기관" /></template>
+                <span class="pf-period"><EditableText :obj="a" field="date" inline placeholder="연도" /></span>
+                <button v-if="isAdmin" class="pf-del no-print" type="button" @click="removeFrom(data.awards, i)">삭제</button>
+              </div>
+              <div v-if="a.description || isAdmin" class="pf-brief-note">
+                <EditableText :obj="a" field="description" rich placeholder="설명" />
+              </div>
             </div>
           </div>
+          <button v-if="isAdmin" class="pf-add no-print" type="button" @click="addTo(data.awards, T.award)">＋ 수상 추가</button>
         </div>
-        <button v-if="isAdmin" class="pf-add no-print" type="button" @click="addTo(data.awards, T.award)">＋ 수상 추가</button>
       </section>
     </div>
 
@@ -421,24 +428,30 @@ function getProjectSnippets(project) {
 }
 .pf-about { line-height: 1.75; color: var(--vp-c-text-1); }
 
-/* 두 섹션을 한 줄(2단)로 — 동일 높이 카드로 정돈 */
-.pf-cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 28px; align-items: stretch; }
-.pf-cols2 > .pf-section { margin-top: 0; }
-.pf-card {
-  height: 100%;
-  background: var(--vp-c-bg-soft);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
-  padding: 18px 22px;
+/* 스킬·학력·자격증·경력·수상 — 왼쪽 제목 + 오른쪽 한 줄 목록 */
+.pf-briefs { margin-top: 32px; border-top: 1px solid var(--vp-c-divider); }
+.pf-brief {
+  display: grid; grid-template-columns: 116px minmax(0, 1fr); column-gap: 20px;
+  padding: 10px 0; border-bottom: 1px solid var(--vp-c-divider);
 }
-.pf-card .pf-h2 { font-size: 1.05rem; margin: 0 0 12px; }
+.pf-brief-h { margin: 0; font-size: .88rem; font-weight: 700; line-height: 1.6; color: var(--vp-c-brand-1); }
+.pf-brief-list { display: flex; flex-direction: column; gap: 3px; font-size: .88rem; line-height: 1.6; }
+/* 내용은 한 줄로 흐르고, 기간은 항상 첫 줄 오른쪽 끝에 고정 */
+.pf-brief-item { position: relative; padding-right: 88px; }
+.pf-brief-head { display: inline; }
+.pf-brief-note { display: inline; margin-left: 8px; font-size: .82rem; color: var(--vp-c-text-3); }
+.pf-brief .pf-period { position: absolute; top: 0; right: 0; line-height: 1.76; font-variant-numeric: tabular-nums; }
 
 /* 논문 메타(저자·게재지·DOI) */
 .pf-papermeta { font-size: .84rem; color: var(--vp-c-text-3); margin-top: 4px; }
 
 /* 스킬 */
-.pf-skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
-.pf-skillcat { font-size: .95rem; font-weight: 700; margin: 0 0 8px; color: var(--vp-c-text-1); }
+.pf-skillrow { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 12px; }
+.pf-skillcat { margin: 0; font-size: inherit; font-weight: 600; line-height: inherit; color: var(--vp-c-text-1); }
+.pf-skillitems { display: flex; flex-wrap: wrap; align-items: baseline; color: var(--vp-c-text-2); }
+.pf-skillitem:not(:last-of-type)::after { content: '·'; margin: 0 5px; color: var(--vp-c-text-3); }
+
+/* 태그 */
 .pf-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .pf-tag {
   display: inline-flex; align-items: center; gap: 4px;
@@ -548,8 +561,8 @@ function getProjectSnippets(project) {
 @media (max-width: 640px) {
   .pf-header { flex-direction: column; text-align: center; }
   .pf-meta, .pf-links, .pf-actions { justify-content: center; }
-  .pf-cols2 { grid-template-columns: 1fr; gap: 16px; }
-  .pf-cols2 > .pf-section { margin-top: 0; }
+  .pf-brief { grid-template-columns: minmax(0, 1fr); row-gap: 2px; }
+  .pf-skillrow { grid-template-columns: minmax(0, 1fr); }
   /* 좁은 화면: 연도를 목록 위 한 줄 헤더로 */
   .pf-yeargroup { grid-template-columns: minmax(0, 1fr); padding-top: 18px; }
   .pf-yearhead { position: static; flex-direction: row; align-items: baseline; gap: 10px; padding: 0 0 8px; }
@@ -567,9 +580,8 @@ function getProjectSnippets(project) {
   }
   .no-print { display: none !important; }
   .portfolio { max-width: 100%; padding: 0; }
-  .pf-cols2 { gap: 16px; }
   .pf-section { break-inside: avoid; }
-  .pf-card { break-inside: avoid; }
+  .pf-brief { break-inside: avoid; }
   .pf-section--projects { break-before: page; page-break-before: always; }
   .pf-projitem { break-inside: avoid; }
   /* 인쇄: 연도를 목록 위 헤더로 (본문 폭 확보), 헤더가 페이지 끝에 홀로 남지 않게 */
