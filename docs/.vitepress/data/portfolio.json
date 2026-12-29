@@ -254,8 +254,38 @@
         "질의응답"
       ],
       "links": [],
-      "images": [],
-      "videos": []
+      "images": [
+        {
+          "src": "/static/img/projects/linklear/01-directory.png",
+          "caption": "주제별 폴더로 자동 정리된 참고자료 — 키워드 칩, 페이지 유형, AI 요약"
+        },
+        {
+          "src": "/static/img/projects/linklear/02-add-link.png",
+          "caption": "채팅에 URL을 넣으면 에이전트가 크롤링 → 주제 분석 → 요약 후 지식베이스에 저장"
+        },
+        {
+          "src": "/static/img/projects/linklear/03-graph-qa.png",
+          "caption": "질문하면 Neo4j 그래프에서 관련 주제·링크를 탐색하고 그 과정을 보여주며 답변"
+        },
+        {
+          "src": "/static/img/projects/linklear/04-sources.png",
+          "caption": "답변 근거가 된 참고자료를 우선순위·유형·요약과 함께 출처 카드로 제시"
+        },
+        {
+          "src": "/static/img/projects/linklear/05-topic-graph.png",
+          "caption": "주제 탐색: 새로 저장된 링크의 주제와 하위 주제를 그래프 네트워크로 시각화"
+        },
+        {
+          "src": "/static/img/projects/linklear/06-topic-expand.png",
+          "caption": "노드를 클릭하면 저장된 링크를 보여주고, 하위 주제를 공유하는 다른 주제까지 그래프를 확장"
+        }
+      ],
+      "videos": [
+        {
+          "url": "/static/video/linklear.mp4",
+          "caption": "데모 — URL 추가 → 에이전트 분석·저장 → 그래프 기반 질의응답 → 주제 그래프 탐색"
+        }
+      ]
     },
     {
       "name": "온톨로지 캐릭터 챗봇",
@@ -277,8 +307,38 @@
         "에이전트 분리"
       ],
       "links": [],
-      "images": [],
-      "videos": []
+      "images": [
+        {
+          "src": "/static/img/projects/character-kb-chatbot/01-character-builder.png",
+          "caption": "캐릭터 빌더: 성격·말버릇·과거사·Big Five·세계관을 입력하면 KuzuDB 지식그래프로 구축된다"
+        },
+        {
+          "src": "/static/img/projects/character-kb-chatbot/02-chat.png",
+          "caption": "캐릭터와 대화: 응답 에이전트가 그래프에서 꺼낸 맥락으로 답하고, 추출 에이전트가 발화 속 사실을 백그라운드에서 저장한다"
+        },
+        {
+          "src": "/static/img/projects/character-kb-chatbot/03-knowledge-graph.png",
+          "caption": "대화에서 추출된 사실(Fact)·감정·선호가 그래프 노드로 쌓인 모습"
+        },
+        {
+          "src": "/static/img/projects/character-kb-chatbot/04-shacl-validation.png",
+          "caption": "SHACL 검증: 친밀도 0~1 규칙을 어긴 관계 편집은 그래프에 저장되지 않는다"
+        },
+        {
+          "src": "/static/img/projects/character-kb-chatbot/05-relationship-edit.png",
+          "caption": "값을 고쳐 저장하면 관계(KNOWS) 엣지에 메모와 함께 바로 반영된다"
+        },
+        {
+          "src": "/static/img/projects/character-kb-chatbot/06-kg-grounded-reply.png",
+          "caption": "다음 턴에서 캐릭터가 그래프의 관계 메모(비밀 선물)를 참고해 '별 관측용 도구'라고 에둘러 답한다"
+        }
+      ],
+      "videos": [
+        {
+          "url": "/static/video/character-kb-chatbot.mp4",
+          "caption": "데모 — 캐릭터 구축 → 대화 → 지식그래프 반영 → SHACL 검증 → 그래프 기반 응답"
+        }
+      ]
     },
     {
       "name": "Career-Support",
@@ -292,8 +352,38 @@
       ],
       "keywordSnippet": [],
       "links": [],
-      "images": [],
-      "videos": []
+      "images": [
+        {
+          "src": "/static/img/projects/career-support/01-dashboard-applications.png",
+          "caption": "현황 대시보드 — 수집한 공고 23건의 지원 단계별 분포와 지원 목록"
+        },
+        {
+          "src": "/static/img/projects/career-support/02-dashboard-portfolio.png",
+          "caption": "포트폴리오 현황 — 프로젝트 상태와 자주 등장한 스킬 집계"
+        },
+        {
+          "src": "/static/img/projects/career-support/03-jobs-intake.png",
+          "caption": "채용 공고 수집 — 사람인·잡코리아·인크루트 자동 수집과 캡처·PDF 업로드 입력"
+        },
+        {
+          "src": "/static/img/projects/career-support/04-jobs-table.png",
+          "caption": "공고·트렌드 분석 — 트렌드 분석·A~G 적합도 평가 실행부와 마감·지원방법·요구스킬·우대사항으로 구조화된 공고 표"
+        },
+        {
+          "src": "/static/img/projects/career-support/05-portfolio-table.png",
+          "caption": "포트폴리오 정리 — 폴더·논문·문서를 분석해 만든 프로젝트 표(요약·핵심스킬·키워드)"
+        },
+        {
+          "src": "/static/img/projects/career-support/06-generate.png",
+          "caption": "이력서·포트폴리오 생성 — 포함할 프로젝트와 대상 공고를 골라 맞춤 이력서·PDF 생성, 홈페이지 반영"
+        }
+      ],
+      "videos": [
+        {
+          "url": "/static/video/career-support.mp4",
+          "caption": "데모 — 현황 대시보드 → 공고 수집·트렌드 → 포트폴리오 표 → 이력서·포트폴리오 생성"
+        }
+      ]
     },
     {
       "name": "Quality-Check SKILL",
@@ -310,8 +400,38 @@
         "시각화"
       ],
       "links": [],
-      "images": [],
-      "videos": []
+      "images": [
+        {
+          "src": "/static/img/projects/quality-check-skill/01-cli-run.png",
+          "caption": "규칙북을 적용해 run_check.py로 품질 검사를 실행한 실제 터미널 출력 — Bronze 등급, 측정 성숙도 DM-2, 4종 리포트 저장"
+        },
+        {
+          "src": "/static/img/projects/quality-check-skill/02-summary-dimensions.png",
+          "caption": "결과 JSON으로 그린 요약 — Q-Tier·DM·QI 지표와 7개 품질 차원 점수, 차원별 통과선(완전성이 Silver 통과선 미달)"
+        },
+        {
+          "src": "/static/img/projects/quality-check-skill/03-column-heatmap.png",
+          "caption": "컬럼 × 지표 점수 히트맵 — 규칙북 규칙이 걸린 칸만 측정, 진할수록 미통과 비율이 높음"
+        },
+        {
+          "src": "/static/img/projects/quality-check-skill/04-cleaning-points.png",
+          "caption": "정제 포인트 — 엔진이 찾아낸 미통과 값(날짜·전화번호 형식, 허용값 밖, 메타 누락)을 등급 영향 순으로 정리"
+        },
+        {
+          "src": "/static/img/projects/quality-check-skill/05-markdown-report.png",
+          "caption": "generate_report.py가 저장한 마크다운 리포트 원문 — 차원별 점수와 13개 정식 지표의 적용성·점수"
+        },
+        {
+          "src": "/static/img/projects/quality-check-skill/06-rulebook-input.png",
+          "caption": "검사에 적용한 규칙북(XLSX) — 컬럼별 필수·키·형식·범위·허용값·참조데이터, 의존성 규칙, 메타"
+        }
+      ],
+      "videos": [
+        {
+          "url": "/static/video/quality-check-skill.mp4",
+          "caption": "데모 — 규칙북 등록·품질 검사 실행(실제 출력 재생) → 진단 리포트"
+        }
+      ]
     }
   ],
   "awards": [
