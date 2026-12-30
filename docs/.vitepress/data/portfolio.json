@@ -202,38 +202,38 @@
       "links": [],
       "images": [
         {
-          "src": "/static/img/projects/image3.png",
-          "caption": "Rule Studio"
+          "src": "/static/img/projects/rule-studio/01-dataset-review.png",
+          "caption": "데이터셋 검토 — 왼쪽 데이터셋 목록과 선택한 데이터셋의 컬럼별 rule_id·정제모듈·의존성 표"
         },
         {
-          "src": "/static/img/projects/image4.png",
-          "caption": "Rule Studio"
-        },
-        {
-          "src": "/static/img/projects/image5.png",
-          "caption": "Rule Studio"
-        },
-        {
-          "src": "/static/img/projects/rule-studio/01-dependency-rule.png",
+          "src": "/static/img/projects/rule-studio/02-dependency-rule.png",
           "caption": "컬럼 의존성 편집 — MT-SUM(합산) 규칙으로 '분양 + 미분양 = 분양대상' 관계를 정의"
         },
         {
-          "src": "/static/img/projects/rule-studio/02-rule-edit.png",
+          "src": "/static/img/projects/rule-studio/03-rule-list.png",
+          "caption": "검사 규칙 목록 — 규칙마다 정제모듈·적용 지표·정규식(RX)·참조데이터(R)를 한 화면에서 관리"
+        },
+        {
+          "src": "/static/img/projects/rule-studio/04-rule-edit.png",
           "caption": "검사 규칙(QR-0050 시도명) 편집 — 적용 지표(형식 유효성·참조 무결성·분포 균형도)와 참조데이터 R2 연결"
         },
         {
-          "src": "/static/img/projects/rule-studio/03-refdata-preview.png",
+          "src": "/static/img/projects/rule-studio/05-refdata-preview.png",
           "caption": "참조데이터 미리보기 — 법정동코드 마스터(R2)의 코드·명칭을 규칙 편집 중에 바로 확인"
         },
         {
-          "src": "/static/img/projects/rule-studio/04-regex-test.png",
+          "src": "/static/img/projects/rule-studio/06-mtcode-reference.png",
+          "caption": "MT-CODE 코드-값 참조데이터 관리 — 코드↔값 컬럼 쌍마다 연결 QR 규칙과 참조데이터를 지정"
+        },
+        {
+          "src": "/static/img/projects/rule-studio/07-regex-test.png",
           "caption": "정규식 라이브러리 — 새 패턴을 샘플 값으로 즉시 테스트하고 저장"
         }
       ],
       "videos": [
         {
           "url": "/static/video/rule-studio.mp4",
-          "caption": "데모 — 데이터세트별 규칙 조회 → 의존성·검사 규칙 편집 → 참조데이터·정규식 확인 → 품질 평가 엔진 반영"
+          "caption": "데모 — 데이터셋 검토 → 의존성·검사 규칙 편집 → 참조데이터·MT-CODE·정규식 → 품질 평가 엔진 반영"
         }
       ]
     },
@@ -339,7 +339,7 @@
       ]
     },
     {
-      "name": "온톨로지 캐릭터 챗봇",
+      "name": "Graph-Talk chat",
       "slug": "character-kb-chatbot",
       "category": "개인 프로젝트",
       "period": "2026",
@@ -381,7 +381,7 @@
         },
         {
           "src": "/static/img/projects/character-kb-chatbot/06-kg-grounded-reply.png",
-          "caption": "다음 턴에서 캐릭터가 그래프의 관계 메모(비밀 선물)를 참고해 '별 관측용 도구'라고 에둘러 답한다"
+          "caption": "다음 턴에서 캐릭터가 그래프의 관계 메모를 참고해 비밀 선물(황동 망원경)을 답한다"
         }
       ],
       "videos": [
